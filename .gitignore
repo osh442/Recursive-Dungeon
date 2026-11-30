@@ -1,0 +1,11 @@
+.claude/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Unused exports from the source image sheets.
+/assets/icons/pruned.png
+/assets/icons/cache.png
+/assets/sprites/wall.png

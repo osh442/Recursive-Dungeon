@@ -1,1 +1,14 @@
-# Recursive-Dungeon
+# Recursive Dungeon
+
+Рекурсивно търсене на всички маршрути в подземие (ключове, врати, портали, енергия, капан) с показване на търсенето на живо в 2.5D.
+
+## Стартиране
+
+```
+python tools/serve.py      # после отвори http://localhost:8765
+node --test                # тестове
+```
+
+Страницата не работи с двоен клик върху `index.html` (браузърът не зарежда ES модули от `file://`).
+
+Документация: [docs/documentation.md](docs/documentation.md).

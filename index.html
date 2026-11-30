@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursive Dungeon</title>
+  <link rel="icon" href="assets/sprites/exit.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- 1. Екран за зареждане -->
+  <div id="screen-loading" class="screen">
+    <div id="loading-stage" class="stage" role="progressbar" aria-label="Зареждане" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <img class="stage-bg" src="assets/screens/loading.png" alt="Recursive Dungeon">
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+      <div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <!-- 2. Избор на карта -->
+  <div id="screen-menu" class="screen" hidden>
+    <div class="stage">
+      <img class="stage-bg" src="assets/screens/menu.png" alt="">
+      <h1 class="sr-only">Избери карта</h1>
+      <p id="menu-level-info" class="menu-level-info" aria-live="polite"></p>
+      <button id="menu-prev" type="button" class="menu-arrow prev" aria-label="Предишна карта"></button>
+      <div id="menu-cards" class="menu-cards" role="radiogroup" aria-label="Подземия"></div>
+      <button id="menu-next" type="button" class="menu-arrow next" aria-label="Следваща карта"></button>
+      <div id="menu-dots" class="menu-dots"></div>
+      <button id="menu-start" type="button" class="menu-start" aria-label="Започни"></button>
+    </div>
+  </div>
+
+  <!-- 3. Подземието -->
+  <div id="screen-game" class="game" hidden>
+  <header class="topbar">
+    <button id="menu-btn" type="button" class="small-btn menu-btn" aria-label="Към менюто">☰ Меню</button>
+    <img class="logo" src="assets/sprites/exit.png" alt="">
+    <h1>Recursive Dungeon</h1>
+    <span class="divider"></span>
+    <p class="subtitle">Рекурсивно изследване на подземие</p>
+    <label class="level-picker">Подземие
+      <select id="level-select"></select>
+    </label>
+  </header>
+
+  <p id="level-info" class="level-info"></p>
+
+  <main class="layout">
+    <section class="panel board-panel">
+      <div id="board-wrap" class="board-wrap">
+        <canvas id="board" aria-label="Подземие"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <p id="loading" class="loading">Зареждане на графиката…</p>
+      </div>
+
+      <p id="search-status" class="search-status" aria-live="polite" hidden></p>
+
+      <div id="step-control" class="step-control" hidden>
+        <button id="play-btn" type="button" class="icon-btn" aria-label="Пусни">▶</button>
+        <input id="step-slider" type="range" min="0" max="0" value="0" aria-label="Позиция">
+        <span class="step-label"><b id="step-label"></b></span>
+        <span id="search-tools" class="search-tools" hidden>
+          <label>Скорост
+            <select id="speed-select">
+              <option value="slow">бавно</option>
+              <option value="normal">нормално</option>
+              <option value="fast">бързо</option>
+              <option value="turbo">много бързо</option>
+            </select>
+          </label>
+          <button id="skip-btn" type="button" class="small-btn">Към края ⏭</button>
+        </span>
+      </div>
+
+      <div class="map-legend">
+        <span><i class="sw sw-route"></i>текущ клон</span>
+        <span><i class="sw sw-dead"></i>задънен (върнал се назад)</span>
+        <span><i class="sw sw-found"></i>част от намерен маршрут</span>
+        <span><i class="sw sw-flash">✕</i>удар в стена / врата</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Статистика</h2>
+        <div id="stats-content"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Инвентар</h2>
+        <div id="inventory-content"></div>
+      </section>
+
+      <div class="actions">
+        <button id="start-btn" type="button" class="btn btn-go"><span class="btn-icon">▶</span> Изследвай</button>
+        <button id="show-all-btn" type="button" class="btn btn-all" disabled><img src="assets/icons/routes.png" alt=""> Всички маршрути</button>
+        <button id="optimal-btn" type="button" class="btn btn-best" disabled><img src="assets/icons/optimal.png" alt=""> Оптимален маршрут</button>
+      </div>
+
+      <section class="panel">
+        <h2>Маршрути <span id="routes-count" class="muted"></span></h2>
+        <div id="routes-content" class="routes-scroll"></div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="panel">
+    <h2>Защо този маршрут е оптимален</h2>
+    <div id="optimal-content"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Модели (легенда)</h2>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="panel how">
+    <h2>Как работи алгоритъмът</h2>
+    <p>Натисни „Изследвай“ и гледай търсенето на живо. Търсачът тръгва от <b>старта</b> и пробва четирите посоки (всяка е ново рекурсивно извикване). Ако стъпи в стена, заключена врата, затворена портичка или остане без енергия, се връща назад (<i>backtracking</i>) – клонът става червен – и пробва друга посока.
+       Ключът се взема от пода, а вратата го изразходва. Търсенето не спира при първия изход – намира <b>всички</b> маршрути (златно) и накрая избира най-добрия.</p>
+  </section>
+
+  </div>
+
+  <script type="module" src="src/ui/main.js"></script>
+  <script>
+    // Отворено с двоен клик (file://): браузърът не зарежда модулите -> казваме какво да се направи.
+    if (location.protocol === "file:") {
+      document.body.insertAdjacentHTML("afterbegin",
+        '<p style="position:fixed;z-index:99;left:0;right:0;top:0;margin:0;padding:12px;background:#a11;color:#fff;font:16px system-ui;text-align:center">' +
+        'Страницата трябва да се отвори през сървър: в папката на проекта пусни <b>python tools/serve.py</b> и отвори <b>http://localhost:8765</b></p>');
+    }
+  </script>
+</body>
+</html>
