@@ -1,0 +1,118 @@
+{
+  "board_frame": {
+    "w": 642,
+    "h": 351
+  },
+  "panel": {
+    "w": 658,
+    "h": 305
+  },
+  "panel_plain": {
+    "w": 658,
+    "h": 305
+  },
+  "btn_green": {
+    "w": 282,
+    "h": 80
+  },
+  "btn_purple": {
+    "w": 283,
+    "h": 80
+  },
+  "btn_ochre": {
+    "w": 282,
+    "h": 80
+  },
+  "card": {
+    "w": 430,
+    "h": 130
+  },
+  "card_selected": {
+    "w": 429,
+    "h": 129
+  },
+  "bar_frame": {
+    "w": 437,
+    "h": 57
+  },
+  "bar_fill": {
+    "w": 290,
+    "h": 31
+  },
+  "slot": {
+    "w": 88,
+    "h": 87
+  },
+  "slider_track": {
+    "w": 619,
+    "h": 36
+  },
+  "slider_knob": {
+    "w": 58,
+    "h": 58
+  },
+  "play_btn": {
+    "w": 72,
+    "h": 71
+  },
+  "icon_calls": {
+    "w": 120,
+    "h": 92
+  },
+  "icon_positions": {
+    "w": 68,
+    "h": 98
+  },
+  "icon_routes": {
+    "w": 99,
+    "h": 93
+  },
+  "icon_time": {
+    "w": 90,
+    "h": 120
+  },
+  "icon_energy": {
+    "w": 66,
+    "h": 106
+  },
+  "icon_key_gold": {
+    "w": 92,
+    "h": 104
+  },
+  "icon_key_red": {
+    "w": 92,
+    "h": 107
+  },
+  "icon_door": {
+    "w": 114,
+    "h": 127
+  },
+  "icon_crown": {
+    "w": 104,
+    "h": 90
+  },
+  "deco_statue": {
+    "w": 136,
+    "h": 235
+  },
+  "deco_crystals": {
+    "w": 180,
+    "h": 170
+  },
+  "deco_books": {
+    "w": 204,
+    "h": 151
+  },
+  "deco_chest": {
+    "w": 194,
+    "h": 146
+  },
+  "deco_torch": {
+    "w": 68,
+    "h": 202
+  },
+  "bg_wall": {
+    "w": 339,
+    "h": 221
+  }
+}

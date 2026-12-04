@@ -48,10 +48,12 @@
 
   <main class="layout">
     <section class="panel board-panel">
-      <div id="board-wrap" class="board-wrap">
-        <canvas id="board" aria-label="Подземие"></canvas>
-        <div id="tooltip" class="tooltip" hidden></div>
-        <p id="loading" class="loading">Зареждане на графиката…</p>
+      <div class="board-frame">
+        <div id="board-wrap" class="board-wrap">
+          <canvas id="board" aria-label="Подземие"></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <p id="loading" class="loading">Зареждане на графиката…</p>
+        </div>
       </div>
 
       <p id="search-status" class="search-status" aria-live="polite" hidden></p>

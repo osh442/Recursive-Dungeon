@@ -413,7 +413,7 @@ window.addEventListener("resize", () => {
 
 // ---------- Старт: зареждане -> меню -> подземието ----------
 
-// Избраната от менюто карта: показваме подземието и търсенето тръгва веднага.
+// Избраната от менюто карта: показваме подземието; търсенето тръгва чак с бутона „Изследвай“.
 const startLevel = (index) => {
   stopTimer();
   live = null;
@@ -422,7 +422,7 @@ const startLevel = (index) => {
   view = freshView(LEVELS[index], settings());
   window.scrollTo(0, 0);
   drawLegend();
-  explore();
+  draw();
 };
 
 const boot = async () => {
