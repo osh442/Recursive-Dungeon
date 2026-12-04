@@ -85,6 +85,22 @@ def without_compass(card, edge=22):
     return plain
 
 
+def compass_overlay(card, x1=150, edge=20):
+    """Розата на ветровете като отделна прозрачна картинка: тъмните линии върху
+    пергамента стават непрозрачни, самата хартия – прозрачна."""
+    from scipy import ndimage
+
+    w, h = card.size
+    region = np.asarray(card.convert("RGB").crop((edge, edge, x1, h - edge))).astype(float)
+    lum = region.mean(axis=2)
+    paper = ndimage.median_filter(lum, size=31)  # цвят на хартията наоколо
+    alpha = np.clip((paper - lum - 6) / 34, 0, 1)
+    ink = np.dstack([np.full(lum.shape, 96.0), np.full(lum.shape, 66.0), np.full(lum.shape, 34.0), alpha * 255])
+    img = Image.fromarray(ink.round().astype(np.uint8), "RGBA")
+    bbox = img.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
+    return img.crop(bbox) if bbox else img
+
+
 def main():
     sheet = np.asarray(Image.open(SRC).convert("RGB"))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -105,6 +121,10 @@ def main():
             plain = without_compass(img)
             plain.save(OUT / f"{name}_plain.png", optimize=True)
             meta[f"{name}_plain"] = {"w": plain.width, "h": plain.height}
+            if name == "card":
+                rose = compass_overlay(img)
+                rose.save(OUT / "compass_rose.png", optimize=True)
+                meta["compass_rose"] = {"w": rose.width, "h": rose.height}
         if name == "panel":
             plain = without_tab(img)
             plain.save(OUT / "panel_plain.png", optimize=True)

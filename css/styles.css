@@ -381,7 +381,13 @@ body {
 .route-btn {
   color: #2b1d0e; border: 0; border-style: solid; border-radius: 0;
   border-width: 18px; border-image: url("../assets/ui/card_plain.png") 24 fill / 18px stretch;
-  background: transparent; padding: 4px 8px;
+  background: transparent; padding: 4px 10px 4px 84px; position: relative;
+}
+/* розата на ветровете: отделна картинка с фиксиран размер, текстът започва след нея */
+.route-btn::before {
+  content: ""; position: absolute; left: 8px; top: 50%; width: 66px; height: 66px;
+  transform: translateY(-50%); pointer-events: none;
+  background: url("../assets/ui/compass_rose.png") center / contain no-repeat; opacity: 0.85;
 }
 .route-btn:hover { filter: brightness(1.08); }
 .route-btn.selected {
