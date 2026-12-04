@@ -320,3 +320,112 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .stage, .loading-dots i, .menu-card { animation: none; transition: none; }
 }
+
+/* =================== Тема: UI асети от assets/ui =================== */
+/* Асетите са нарязани от assets/source/ui-sheet.webp с tools/slice_ui.py. */
+body {
+  background:
+    linear-gradient(rgba(12, 8, 14, 0.82), rgba(12, 8, 14, 0.9)),
+    url("../assets/ui/bg_wall.png") 0 0 / 340px auto,
+    var(--bg);
+}
+
+/* панели: каменна рамка с бронзови ъгли и тъмно дърво */
+.panel, .topbar {
+  background: transparent;
+  border: 0;
+  border-style: solid;
+  border-width: 26px;
+  border-image: url("../assets/ui/panel_plain.png") 70 fill / 26px stretch;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 6px;
+}
+.topbar { border-width: 18px; border-image-width: 18px; padding: 0 6px; }
+.panel h2 { text-shadow: 0 2px 0 #000; }
+
+/* картата: арка с кристал; вътре е платното */
+.board-panel { background: none; border: 0; border-image: none; padding: 0; }
+.board-frame {
+  background: url("../assets/ui/board_frame.png") center / 100% 100% no-repeat;
+  padding: 11.5% 11% 5.5% 12.5%;
+}
+.board-wrap { min-height: 260px; }
+.board-panel > .search-status,
+.board-panel > .step-control,
+.board-panel > .map-legend {
+  background: rgba(14, 10, 8, 0.78); border-radius: 8px; padding: 6px 10px; margin-top: 8px;
+}
+.board-panel > .search-status { border: 1px solid var(--line-soft); }
+
+/* бутони */
+.btn {
+  border: 0; border-radius: 0; box-shadow: none; padding: 16px 28px;
+  background: center / 100% 100% no-repeat;
+  text-shadow: 0 2px 0 #000;
+}
+.btn-go { background-image: url("../assets/ui/btn_green.png"); }
+.btn-all { background-image: url("../assets/ui/btn_purple.png"); }
+.btn-best { background-image: url("../assets/ui/btn_ochre.png"); color: #fff; text-shadow: 0 2px 0 #000; }
+.btn-all.active { outline: 0; filter: brightness(1.35); }
+.btn:not(:disabled):active { transform: translateY(2px); box-shadow: none; }
+
+/* „Пусни / Пауза“ */
+.icon-btn {
+  width: 40px; height: 40px; border: 0; border-radius: 0; color: #f1e7d6;
+  background: url("../assets/ui/play_btn.png") center / contain no-repeat;
+  font-size: 0; /* символът ▶ идва от картинката; текстът остава за четци на екрана */
+}
+
+/* маршрути – пергаментни карти (border-image: рамката не се разтяга, хартията се опъва) */
+.route-btn {
+  color: #2b1d0e; border: 0; border-style: solid; border-radius: 0;
+  border-width: 18px; border-image: url("../assets/ui/card_plain.png") 24 fill / 18px stretch;
+  background: transparent; padding: 4px 10px 4px 84px; position: relative;
+}
+/* розата на ветровете: отделна картинка с фиксиран размер, текстът започва след нея */
+.route-btn::before {
+  content: ""; position: absolute; left: 8px; top: 50%; width: 66px; height: 66px;
+  transform: translateY(-50%); pointer-events: none;
+  background: url("../assets/ui/compass_rose.png") center / contain no-repeat; opacity: 0.85;
+}
+.route-btn:hover { filter: brightness(1.08); }
+.route-btn.selected {
+  border-image: url("../assets/ui/card_selected_plain.png") 24 fill / 18px stretch;
+  background: transparent;
+}
+.route-btn .muted, .coords { color: #5b4527; }
+.route-btn .chip { background: rgba(43, 29, 14, 0.14); border-color: #8a6a40; color: #2b1d0e; }
+.route-btn .chip.bad { border-color: #a3322e; }
+.route-list { gap: 4px; }
+
+/* инвентар: слотове и лента за енергия */
+.slot { border: 0; border-radius: 0; background: url("../assets/ui/slot.png") center / 100% 100% no-repeat; }
+.energy-bar {
+  height: 22px; padding: 5px 9px; border: 0; border-radius: 0; overflow: visible;
+  background: url("../assets/ui/bar_frame.png") center / 100% 100% no-repeat;
+}
+.energy-bar > div { background: url("../assets/ui/bar_fill.png") left center / auto 100% repeat-x; border-radius: 4px; }
+
+/* украса в долния панел */
+.how {
+  padding-right: 230px; min-height: 130px;
+  background:
+    url("../assets/ui/deco_chest.png") right 118px bottom 4px / 78px auto no-repeat,
+    url("../assets/ui/deco_books.png") right 56px bottom 4px / 64px auto no-repeat,
+    url("../assets/ui/deco_crystals.png") right 4px bottom 4px / 56px auto no-repeat;
+}
+@media (max-width: 900px) { .how { padding-right: 6px; background: none; } }
+.routes-scroll { overflow-x: hidden; scrollbar-color: #8a6a40 #1a120d; scrollbar-width: thin; }
+
+/* ---- Подредба: картата горе, останалото отдолу ---- */
+.layout { grid-template-columns: minmax(0, 1fr); }
+.board-panel { position: static; width: 100%; max-width: 980px; margin: 0 auto 14px; }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+.side .panel:last-child { grid-column: 1 / -1; display: block; }
+.actions { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.routes-scroll { max-height: 420px; }
+@media (max-width: 760px) {
+  .side { grid-template-columns: minmax(0, 1fr); }
+  .actions { grid-template-columns: minmax(0, 1fr); }
+}
