@@ -27,7 +27,15 @@
     "w": 430,
     "h": 130
   },
+  "card_plain": {
+    "w": 430,
+    "h": 130
+  },
   "card_selected": {
+    "w": 429,
+    "h": 129
+  },
+  "card_selected_plain": {
     "w": 429,
     "h": 129
   },

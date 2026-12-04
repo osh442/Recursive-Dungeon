@@ -74,6 +74,17 @@ def without_tab(panel, top=70):
     return plain
 
 
+def without_compass(card, edge=22):
+    """Пергаментната карта без розата на ветровете (иначе се разтяга при широка карта):
+    чист участък от хартията отдясно се копира върху лявата половина, без рамката."""
+    w, h = card.size
+    patch_w = int(w * 0.30)
+    patch = card.crop((int(w * 0.50), edge, int(w * 0.50) + patch_w, h - edge))
+    plain = card.copy()
+    plain.paste(patch, (edge, edge))
+    return plain
+
+
 def main():
     sheet = np.asarray(Image.open(SRC).convert("RGB"))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -90,6 +101,10 @@ def main():
             img = img.crop(bbox)
         img.save(OUT / f"{name}.png", optimize=True)
         meta[name] = {"w": img.width, "h": img.height}
+        if name in ("card", "card_selected"):
+            plain = without_compass(img)
+            plain.save(OUT / f"{name}_plain.png", optimize=True)
+            meta[f"{name}_plain"] = {"w": plain.width, "h": plain.height}
         if name == "panel":
             plain = without_tab(img)
             plain.save(OUT / "panel_plain.png", optimize=True)

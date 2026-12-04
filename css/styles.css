@@ -377,14 +377,17 @@ body {
   font-size: 0; /* символът ▶ идва от картинката; текстът остава за четци на екрана */
 }
 
-/* маршрути – пергаментни карти; текстът е тъмен, за да се чете върху хартията */
+/* маршрути – пергаментни карти (border-image: рамката не се разтяга, хартията се опъва) */
 .route-btn {
-  border: 0; border-radius: 0; color: #2b1d0e;
-  padding: 22px 20px 20px 76px;
-  background: url("../assets/ui/card.png") center / 100% 100% no-repeat;
+  color: #2b1d0e; border: 0; border-style: solid; border-radius: 0;
+  border-width: 18px; border-image: url("../assets/ui/card_plain.png") 24 fill / 18px stretch;
+  background: transparent; padding: 4px 8px;
 }
 .route-btn:hover { filter: brightness(1.08); }
-.route-btn.selected { background-image: url("../assets/ui/card_selected.png"); }
+.route-btn.selected {
+  border-image: url("../assets/ui/card_selected_plain.png") 24 fill / 18px stretch;
+  background: transparent;
+}
 .route-btn .muted, .coords { color: #5b4527; }
 .route-btn .chip { background: rgba(43, 29, 14, 0.14); border-color: #8a6a40; color: #2b1d0e; }
 .route-btn .chip.bad { border-color: #a3322e; }
