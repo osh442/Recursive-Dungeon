@@ -408,3 +408,15 @@ body {
 }
 @media (max-width: 900px) { .how { padding-right: 6px; background: none; } }
 .routes-scroll { overflow-x: hidden; scrollbar-color: #8a6a40 #1a120d; scrollbar-width: thin; }
+
+/* ---- Подредба: картата горе, останалото отдолу ---- */
+.layout { grid-template-columns: minmax(0, 1fr); }
+.board-panel { position: static; width: 100%; max-width: 980px; margin: 0 auto 14px; }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+.side .panel:last-child { grid-column: 1 / -1; display: block; }
+.actions { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.routes-scroll { max-height: 420px; }
+@media (max-width: 760px) {
+  .side { grid-template-columns: minmax(0, 1fr); }
+  .actions { grid-template-columns: minmax(0, 1fr); }
+}
